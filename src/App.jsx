@@ -62,48 +62,50 @@ function App() {
   return (
     
     <HelmetProvider>
-      <div className="pointer-events-none">
-  <AnimatedBackground />
-</div>
-      <BrowserRouter>
-        <Routes>
-          {/* PUBLIC */}
-          <Route
-            path="/"
-            element={
-              <LandingPage
-                showWelcome={showWelcome}
-                setShowWelcome={setShowWelcome}
-              />
-            }
-          />
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <AnimatedBackground />
+      </div>
+      <div className="relative z-10">
+        <BrowserRouter>
+          <Routes>
+            {/* PUBLIC */}
+            <Route
+              path="/"
+              element={
+                <LandingPage
+                  showWelcome={showWelcome}
+                  setShowWelcome={setShowWelcome}
+                />
+              }
+            />
 
-          <Route path="/project/:slug" element={<ProjectPageLayout />} />
+            <Route path="/project/:slug" element={<ProjectPageLayout />} />
 
-          {/* AUTH */}
-          <Route path="/login" element={<Login />} />
+            {/* AUTH */}
+            <Route path="/login" element={<Login />} />
 
-          {/* ADMIN (PROTECTED) */}
-          <Route
-            path="/dashboard/*"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
+            {/* ADMIN (PROTECTED) */}
+            <Route
+              path="/dashboard/*"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
 
-          {/* 404 */}
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={null}>
-                <NotFoundPage />
-              </Suspense>
-            }
-          />
-        </Routes>
-      </BrowserRouter>
+            {/* 404 */}
+            <Route
+              path="*"
+              element={
+                <Suspense fallback={null}>
+                  <NotFoundPage />
+                </Suspense>
+              }
+            />
+          </Routes>
+        </BrowserRouter>
+      </div>
     </HelmetProvider>
   );
 }

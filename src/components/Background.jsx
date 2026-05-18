@@ -1,68 +1,84 @@
 import React, { useEffect, useRef } from "react"
 
 const AnimatedBackground = () => {
-	const blobRefs = useRef([])
-	const initialPositions = [
-		{ x: -4, y: 0 },
-		{ x: -4, y: 0 },
-		{ x: 20, y: -8 },
-		{ x: 20, y: -8 },
-	]
+  const canvasRef = useRef(null)
 
-	useEffect(() => {
-		let currentScroll = 0
-		let requestId
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext("2d")
+    let raf
+    
+    // Gunakan window.innerWidth/innerHeight agar canvasnya 1 layar penuh
+    const setSize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+    }
+    setSize()
 
-		const handleScroll = () => {
-			const newScroll = window.pageYOffset
-			const scrollDelta = newScroll - currentScroll
-			currentScroll = newScroll
+    let particles = Array.from({ length: 60 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.3,
+      dx: (Math.random() - 0.5) * 0.22,
+      dy: (Math.random() - 0.5) * 0.22,
+      o: Math.random() * 0.35 + 0.08,
+      cyan: Math.random() > 0.65,
+    }))
 
-			blobRefs.current.forEach((blob, index) => {
-				const initialPos = initialPositions[index]
+    const draw = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      particles.forEach(p => {
+        p.x += p.dx; p.y += p.dy
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+        ctx.fillStyle = p.cyan
+          ? `rgba(6,182,212,${p.o})`
+          : `rgba(16,185,129,${p.o})`
+        ctx.fill()
+      })
+      raf = requestAnimationFrame(draw)
+    }
+    draw()
 
-				// Calculating movement in both X and Y direction
-				const xOffset = Math.sin(newScroll / 100 + index * 0.5) * 340 // Horizontal movement
-				const yOffset = Math.cos(newScroll / 100 + index * 0.5) * 40 // Vertical movement
+    const onResize = () => {
+      setSize()
+    }
+    window.addEventListener("resize", onResize)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", onResize) }
+  }, [])
 
-				const x = initialPos.x + xOffset
-				const y = initialPos.y + yOffset
+  return (
+    <div className="absolute inset-0" style={{ background: "#020c09" }}>
+      <style>{`
+        @keyframes auroraShift {
+          0%   { transform: translate(0, 0) scale(1); }
+          33%  { transform: translate(30px, -20px) scale(1.05); }
+          66%  { transform: translate(-20px, 15px) scale(0.97); }
+          100% { transform: translate(0, 0) scale(1); }
+        }
+        .aurora {
+          animation: auroraShift 12s ease-in-out infinite;
+        }
+      `}</style>
+      
+      {/* Ambient Backdrop */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_22%,rgba(16,185,129,0.14),transparent_30%),radial-gradient(circle_at_78%_36%,rgba(6,182,212,0.12),transparent_34%)]" />
 
-				// Apply transformation with smooth transition
-				blob.style.transform = `translate(${x}px, ${y}px)`
-				blob.style.transition = "transform 1.4s ease-out"
-			})
+      {/* Aurora Glows */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="aurora absolute -top-40 -left-40 w-[660px] h-[660px] rounded-full bg-[#10b981]/15 blur-[120px]" />
+        <div className="aurora absolute top-1/3 -right-56 w-[560px] h-[560px] rounded-full bg-[#06b6d4]/10 blur-[130px]" style={{ animationDelay: "4s" }} />
+        <div className="aurora absolute -bottom-24 left-1/3 w-[500px] h-[500px] rounded-full bg-[#10b981]/10 blur-[100px]" style={{ animationDelay: "8s" }} />
+        <div className="aurora absolute top-[20%] left-[30%] w-[300px] h-[300px] rounded-full bg-[#c084fc]/4 blur-[90px]" style={{ animationDelay: "2s" }} />
+      </div>
 
-			requestId = requestAnimationFrame(handleScroll)
-		}
-
-		window.addEventListener("scroll", handleScroll)
-		return () => {
-			window.removeEventListener("scroll", handleScroll)
-			cancelAnimationFrame(requestId)
-		}
-	}, [])
-
-	return (
-		<div className="fixed inset-0 ">
-			<div className="absolute inset-0">
-				<div
-					ref={(ref) => (blobRefs.current[0] = ref)}
-					className="absolute top-0 -left-4 md:w-96 md:h-96 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 "></div>
-				<div
-					ref={(ref) => (blobRefs.current[1] = ref)}
-					className="absolute top-0 -right-4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 hidden sm:block"></div>
-				<div
-					ref={(ref) => (blobRefs.current[2] = ref)}
-					className="absolute -bottom-8 left-[-40%] md:left-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 md:opacity-20 "></div>
-					<div
-					ref={(ref) => (blobRefs.current[3] = ref)}
-					className="absolute -bottom-10 right-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 md:opacity-10 hidden sm:block"></div>
-			</div>
-			<div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f10_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f10_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-		</div>
-	)
+      {/* Particle Canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true" />
+    </div>
+  )
 }
 
 export default AnimatedBackground
-
