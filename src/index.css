@@ -1,191 +1,168 @@
+@import "@fontsource/poppins/latin-400.css";
+@import "@fontsource/poppins/latin-500.css";
+@import "@fontsource/poppins/latin-600.css";
+@import "@fontsource/poppins/latin-700.css";
+@import "@fontsource/syne/latin-400.css";
+@import "@fontsource/syne/latin-700.css";
+@import "@fontsource/syne/latin-800.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/jetbrains-mono/latin-700.css";
+
+@import "./shared/scrollMotion.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --portfolio-bg: #020c08;
+  --portfolio-bg-elevated: #04150f;
+  --portfolio-panel: rgba(6, 24, 17, 0.72);
+  --portfolio-accent: #10b981;
+  --portfolio-secondary: #6ee7b7;
+  --portfolio-sage: #83b9a7;
+  --portfolio-amber: #f59e0b;
+  --portfolio-amber-soft: #e6c675;
+  --portfolio-text: #f3f7f4;
+  --portfolio-text-secondary: #b4c4bb;
+  --portfolio-text-muted: #6b8075;
+  --portfolio-border: rgba(52, 211, 153, 0.22);
+}
+
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-	font-family: "Poppins", system-ui, sans-serif;
-	scroll-behavior: smooth;
-	scrollbar-width: thin;
-	scrollbar-color: rgba(16, 185, 129, 0.38) rgba(2, 12, 9, 0.72);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, sans-serif;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.38) rgba(2, 12, 9, 0.72);
 }
 
 html,
 body {
-	overflow-x: hidden;
-	background: #020c09;
-	scroll-behavior: smooth !important;
+  overflow-x: hidden;
+  background: #020c08;
+  scroll-behavior: smooth !important;
 }
 
+/* Keep the viewport as the scroll source for section timelines. */
+body { overflow-x: clip; }
 
-@keyframes blob {
-
-	0%,
-	100% {
-		transform: translateY(0);
-	}
-
-	50% {
-		transform: translateY(-20px);
-	}
+.font-syne {
+  font-family: "Syne", sans-serif;
 }
 
-.animate-blob {
-	animation: blob 8s infinite;
+.font-mono-jb {
+  font-family: "JetBrains Mono", monospace;
 }
 
-.animation-delay-2000 {
-	animation-delay: 2s;
+.tech-panel {
+  background: linear-gradient(135deg, rgba(8, 26, 20, 0.78) 0%, rgba(2, 12, 9, 0.9) 58%, rgba(8, 26, 20, 0.72) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.24);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.44),
+    0 0 0 1px rgba(131, 185, 167, 0.06),
+    inset 0 1px 0 rgba(183, 216, 201, 0.08);
 }
 
-.animation-delay-4000 {
-	animation-delay: 4s;
+.tech-title-gradient {
+  color: #f3f7f4;
 }
 
 /* Enhanced Custom Scrollbar Styles */
 ::-webkit-scrollbar {
-	width: 8px;
-	height: 8px;
-	background-color: transparent;
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
 }
 
 ::-webkit-scrollbar-track {
-	background: rgba(2, 12, 9, 0.55);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	border: 1px solid rgba(16, 185, 129, 0.1);
+  background: rgba(2, 12, 9, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(16, 185, 129, 0.1);
 }
 
 ::-webkit-scrollbar-thumb {
-	background: rgba(16, 185, 129, 0.34);
-	backdrop-filter: blur(4px);
-	-webkit-backdrop-filter: blur(4px);
-	border-radius: 20px;
-	border: 1px solid rgba(255, 255, 255, 0.1);
-	box-shadow:
-		inset 0 0 20px rgba(6, 182, 212, 0.16),
-		0 0 10px rgba(16, 185, 129, 0.2);
-	transition: all 0.3s ease;
+  background: rgba(16, 185, 129, 0.34);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 0 20px rgba(131, 185, 167, 0.16),
+    0 0 10px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-	background: rgba(6, 182, 212, 0.5);
-	border: 1px solid rgba(16, 185, 129, 0.32);
-	box-shadow:
-		inset 0 0 30px rgba(16, 185, 129, 0.24),
-		0 0 15px rgba(6, 182, 212, 0.28);
+  background: rgba(131, 185, 167, 0.5);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  box-shadow:
+    inset 0 0 30px rgba(16, 185, 129, 0.24),
+    0 0 15px rgba(131, 185, 167, 0.28);
 }
 
 /* When scrollbar is in active/clicked state */
 ::-webkit-scrollbar-thumb:active {
-	background: rgba(16, 185, 129, 0.6);
-	border: 1px solid rgba(6, 182, 212, 0.4);
-	box-shadow:
-		inset 0 0 40px rgba(6, 182, 212, 0.3),
-		0 0 20px rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.6);
+  border: 1px solid rgba(131, 185, 167, 0.4);
+  box-shadow:
+    inset 0 0 40px rgba(131, 185, 167, 0.3),
+    0 0 20px rgba(16, 185, 129, 0.35);
 }
 
 ::-webkit-scrollbar-corner {
-	background: transparent;
+  background: transparent;
 }
 
-[data-aos] {
-	will-change: transform, opacity !important;
+/* Allow the prerendered profile to be read without an intersection observer. */
+[data-static] #About > div {
+  opacity: 1;
+  transform: none;
+}
+[data-static] .sk-img {
+  opacity: 1;
 }
 
-
-
-@keyframes shine {
-	from {
-		left: -100%;
-	}
-
-	to {
-		left: 200%;
-	}
+@media (prefers-reduced-motion: no-preference) {
+  [data-entered="false"]:not(:focus-within) { opacity: 0; }
+  [data-entered="true"] {
+    transform-origin: center top;
+    animation: section-enter .85s cubic-bezier(.18,.74,.24,1) backwards;
+  }
+  #About nav > [data-entered="true"]:nth-child(3n+2) {
+    animation-delay: .11s;
+  }
+  #About nav > [data-entered="true"]:nth-child(3n) {
+    animation-delay: .22s;
+  }
+  .about-stat[data-entered="true"] {
+    --entry-scale: .96;
+  }
+  @media (min-width: 768px) {
+    [data-reveal="left"] { --entry-x: -64px; --entry-y: 24px; }
+    [data-reveal="right"] { --entry-x: 64px; --entry-y: 24px; }
+    #About header[data-entered="true"] { animation-delay: .1s; }
+  }
+}
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--entry-x, 0px), var(--entry-y, 38px), 0) scale(var(--entry-scale, 1));
+  }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body, * { scroll-behavior: auto !important; }
 }
 
-.animate-shine {
-	animation: shine 1.5s ease-in-out infinite;
+/* Let the terminal's shadow extend across the Home/About boundary. */
+@media (max-width: 767px) {
+  #About {
+    contain: paint;
+    transform: translateZ(0);
+  }
 }
-
-
-/*   @media (prefers-color-scheme: dark) {
-	::-webkit-scrollbar-track {
-	  background: rgba(3, 0, 20, 0.6);
-	}
-  } */
-
-
-/* 
-  .container {
-	width: 100%;
-	height: 100%;
-  }
-  
-  .main > div {
-	position: absolute;
-	will-change: transform;
-	border-radius: 50%;
-	background: lightcoral;
-	box-shadow: 10px 10px 5px 0px rgba(0, 0, 0, 0.75);
-	opacity: 0.6;
-  }
-  
-  .main > div:nth-child(1) {
-	width: 60px;
-	height: 60px;
-  }
-  
-  .main > div:nth-child(2) {
-	width: 125px;
-	height: 125px;
-  }
-  
-  .main > div:nth-child(3) {
-	width: 75px;
-	height: 75px;
-  }
-  
-  .main > div::after {
-	content: '';
-	position: absolute;
-	top: 20px;
-	left: 20px;
-	width: 20px;
-	height: 20px;
-	border-radius: 50%;
-	background: rgba(255, 0, 0, 0.8);
-  }
-  
-  .main > div:nth-child(2)::after {
-	top: 35px;
-	left: 35px;
-	width: 35px;
-	height: 35px;
-  }
-  
-  .main > div:nth-child(3)::after {
-	top: 25px;
-	left: 25px;
-	width: 25px;
-	height: 25px;
-  }
-  
-  .main {
-	position: absolute;
-	width: 100%;
-	height: 100%;
-	filter: url('#blob');
-	overflow: hidden;
-	background: transparent;
-	-webkit-touch-callout: none;
-	-webkit-user-select: none;
-	-khtml-user-select: none;
-	-moz-user-select: none;
-	-ms-user-select: none;
-	user-select: none;
-	cursor: default;
-  } */

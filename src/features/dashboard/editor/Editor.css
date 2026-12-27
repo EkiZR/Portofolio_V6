@@ -1,0 +1,213 @@
+
+.studio-help {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #abcac1;
+  margin-top: 4px;
+}
+.studio-page header .studio-help {
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+.studio-section,
+.picker > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e4fff5;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.studio-section svg,
+.studio .studio-cover svg {
+  color: #59e8bd;
+}
+.studio-section small {
+  margin-left: auto;
+}
+.studio .studio-cover strong {
+  font-size: 0.96rem;
+  color: #e6fff6;
+}
+.studio .studio-cover em {
+  font:
+    normal 0.76rem "JetBrains Mono",
+    monospace;
+  color: #96cdbb;
+}
+.studio-cover:hover {
+  border-color: #72f5c1;
+}
+.studio .studio-cover.cert-cover {
+  aspect-ratio: 1.414;
+}
+.studio .cert-cover img {
+  object-fit: contain;
+  object-position: center;
+}
+.studio-modal label {
+  color: #e3f3ed;
+  font-weight: 500;
+}
+.studio-modal :is(textarea, input)::placeholder {
+  color: #88a79f;
+  font-weight: 400;
+}
+.studio-fields textarea {
+  display: block;
+  resize: vertical;
+}
+.studio-fields > div + div {
+  border-left: 1px solid #aaffdc20;
+  padding-left: 22px;
+}
+.studio-fields .studio-section:not(:first-child),
+.studio-fields .picker {
+  border-top: 1px solid #aaffdc20;
+  margin-top: 3px;
+  padding-top: 15px;
+}
+.studio-modal header {
+  background: linear-gradient(105deg, #103b30, #06241f 60%, #093338);
+}
+.studio-modal header button {
+  border: 1px solid #ffffff24;
+  border-radius: 9px;
+  padding: 6px;
+}
+.studio-modal footer {
+  background: #071d17;
+  box-shadow: 0 -10px 25px #0002;
+}
+.picker {
+  min-width: 0;
+}
+.pick-search,
+.chosen {
+  margin: 10px 0;
+}
+.pick-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.pick-search > svg {
+  position: absolute;
+  left: 10px;
+  color: #80debe;
+}
+.studio-modal .pick-search input[type="search"] {
+  padding-left: 34px;
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+.pick-search select {
+  max-width: 36%;
+  background: #0c322a;
+  border: 1px solid #65ceac44;
+  border-radius: 10px;
+  color: #bffae5;
+  padding: 11px 6px;
+  font-size: 0.8rem;
+}
+.logo-grid button {
+  position: relative;
+}
+.logo-grid button svg {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  color: #6df9c7;
+}
+.studio-fields .logo-grid {
+  max-height: 179px;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+}
+.logo-grid button[aria-pressed="true"],
+.chosen button {
+  border-color: #48eaaa88;
+  background: #0e4837;
+}
+.logo-grid img {
+  height: 31px;
+}
+.studio .cert-tile {
+  padding: 13px;
+}
+.cert-tile .folio-zoom,
+.cert-tile .folio-placeholder {
+  aspect-ratio: 1.414;
+  background: #03100d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cert-tile .folio-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+.cert-tile strong {
+  font:
+    500 0.86rem "JetBrains Mono",
+    monospace;
+}
+@media (max-width: 740px) {
+  .studio-fields > div + div {
+    padding: 16px 0 0;
+    border-left: none;
+    border-top: 1px solid #ffffff22;
+  }
+  .studio-fields .logo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+  }
+  .pick-search {
+    flex-wrap: wrap;
+  }
+  .pick-search select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .studio-modal .pick-search input[type="search"] {
+    min-width: 140px;
+  }
+  .studio-modal footer {
+    gap: 6px;
+  }
+  .studio-modal .studio-btn {
+    font-size: 0.76rem;
+    padding: 10px;
+  }
+  .pick-search > svg {
+    top: 14px;
+  }
+}
+
+.repo-toggle {
+  display: flex;
+  padding: 4px;
+  background: #02140f;
+  border: 1px solid #78f9cc30;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+.repo-toggle button {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.83rem;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: #a2c9bc;
+}
+.repo-toggle button[aria-pressed="true"] {
+  color: #88ffda;
+  border-color: #38d7a350;
+}

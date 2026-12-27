@@ -1,0 +1,158 @@
+:root {
+  --em: #10b981;
+  --mint: #6ee7b7;
+  --amber: #f59e0b;
+  --bg: #020c08;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes revealLine {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@keyframes signalSweep {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+@keyframes holoTextGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 18px rgba(52, 211, 153, 0.08);
+  }
+  50% {
+    text-shadow:
+      0 0 28px rgba(16, 185, 129, 0.18),
+      0 0 50px rgba(245, 158, 11, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #Home[data-in-view="false"] :is([class*="hero-fade-"], .reveal-line) {
+    animation: none;
+  }
+}
+.hero-fade-1 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0s;
+}
+.hero-fade-2 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0.04s;
+}
+.hero-fade-3 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0.12s;
+}
+.hero-fade-4 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0.2s;
+}
+.hero-fade-5 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0.28s;
+}
+.hero-fade-6 {
+  opacity: 0;
+  animation: heroFadeUp 0.7s ease forwards;
+  animation-delay: 0.36s;
+}
+.cursor-blink {
+  animation: blinkCursor 0.85s step-end infinite;
+}
+.reveal-line {
+  animation: revealLine 0.8s ease forwards;
+  animation-delay: 0.5s;
+}
+.signal-sweep {
+  animation: signalSweep 4.2s ease-in-out infinite;
+}
+.hero-word { display: inline-block; }
+.holo-title {
+  animation: holoTextGlow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-sweep,
+  .holo-title {
+    animation: none;
+  }
+}
+
+.name-shimmer {
+  /* Extend the gradient below the baseline without moving the next line. */
+  padding-bottom: .22em;
+  margin-bottom: -.22em;
+  background: linear-gradient(90deg, #fff 0%, #fff 40%, #86efac 50%, #fff 60%, #fff 100%);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: background-position 0.6s ease;
+}
+.name-shimmer:hover {
+  background-position: -100%;
+}
+
+.divider-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.24), rgba(245, 158, 11, 0.16), transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-content a { transition-property: transform, background-color, border-color, color, box-shadow; }
+  .hero-content a:hover { gap: .5rem; box-shadow: 0 8px 26px #10b98133; }
+  .hero-content a svg, .hero-content .hero-fade-5 svg {
+    transition: transform .34s cubic-bezier(.22,.85,.25,1.4);
+  }
+  .hero-content a[aria-label]:hover svg { transform: scale(1.22) rotate(-8deg); }
+  .hero-content .hero-fade-5 > span:hover svg { transform: translateX(2px) scale(1.14); }
+}
+
+[data-playing="false"] :is(.cursor-blink, .holo-title, .signal-sweep) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  #Home :is([class*="hero-fade-"], .reveal-line),
+  .cursor-blink {
+    opacity: 1;
+    animation: none;
+  }
+}

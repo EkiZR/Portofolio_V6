@@ -1,0 +1,287 @@
+.portfolio-nature {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 86% 18%, rgba(30, 76, 48, 0.54), transparent 64%),
+    radial-gradient(ellipse 60% 54% at 14% 88%, rgba(16, 54, 36, 0.42), transparent 66%),
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(7, 30, 21, 0.48), transparent 76%),
+    linear-gradient(128deg, #071b14 0%, #020c08 46%, #04160f 78%, #071e15 100%);
+}
+
+.nature-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.nature-canopy-glow,
+.sunbeam,
+.dappled-bokeh,
+.forest-mist,
+.canopy-layer,
+.canopy-vine-left,
+.canopy-bottom-left,
+.nature-particles,
+.nature-vignette {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Soft canopy sunlight glow — uses multi-stop gradients instead of costly animated CSS blur */
+.nature-canopy-glow {
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 46% 38% at 78% 22%, rgba(168, 202, 120, 0.14) 0%, rgba(132, 176, 102, 0.06) 44%, transparent 74%),
+    radial-gradient(ellipse 38% 34% at 68% 36%, rgba(45, 152, 104, 0.1) 0%, rgba(30, 118, 82, 0.04) 48%, transparent 76%);
+}
+
+/* Soft diagonal sun shafts (Komorebi) — feathered horizontal mask via gradient, zero blur pass */
+.sunbeam {
+  top: -32%;
+  transform-origin: top right;
+}
+
+.sunbeam-primary {
+  right: 4%;
+  width: min(46vw, 680px);
+  height: 124%;
+  opacity: 0.48;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(196, 218, 146, 0.09) 35%, rgba(154, 198, 130, 0.12) 52%, rgba(110, 174, 122, 0.06) 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 24%, black 60%, transparent 94%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 24%, black 60%, transparent 94%);
+  transform: rotate(-28deg);
+  animation: sunbeam-drift-a 20s ease-in-out infinite alternate;
+}
+
+.sunbeam-secondary {
+  right: 19%;
+  width: min(28vw, 420px);
+  height: 114%;
+  opacity: 0.34;
+  background:
+    linear-gradient(90deg, transparent 0%, rgba(176, 210, 138, 0.08) 40%, rgba(68, 154, 112, 0.09) 56%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 28%, black 64%, transparent 95%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 28%, black 64%, transparent 95%);
+  transform: rotate(-22deg);
+  animation: sunbeam-drift-b 25s ease-in-out infinite alternate;
+}
+
+/* Dappled out-of-focus sunlit spots — soft gradients without filter: blur */
+.dappled-bokeh {
+  inset: 0;
+  background:
+    radial-gradient(circle 140px at 76% 24%, rgba(188, 214, 142, 0.08) 0%, rgba(188, 214, 142, 0.02) 48%, transparent 74%),
+    radial-gradient(circle 110px at 84% 40%, rgba(124, 188, 134, 0.07) 0%, rgba(124, 188, 134, 0.02) 48%, transparent 74%),
+    radial-gradient(circle 160px at 64% 16%, rgba(162, 196, 124, 0.055) 0%, transparent 72%),
+    radial-gradient(circle 120px at 22% 76%, rgba(92, 168, 124, 0.055) 0%, transparent 72%),
+    radial-gradient(circle 95px at 14% 26%, rgba(142, 186, 122, 0.045) 0%, transparent 70%);
+}
+
+/* Gentle forest morning mist along the lower horizon (blur-free radial layers) */
+.forest-mist {
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 92% 34% at 50% 102%, rgba(22, 74, 52, 0.34) 0%, rgba(16, 56, 40, 0.14) 50%, transparent 78%),
+    radial-gradient(ellipse 65% 24% at 24% 96%, rgba(44, 108, 76, 0.18) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 24% at 82% 94%, rgba(28, 84, 58, 0.2) 0%, transparent 72%);
+}
+
+.canopy-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Top-right layered botanical canopy */
+.canopy-layer {
+  top: -4%;
+  right: -4%;
+  width: min(52vw, 92svh, 900px);
+  aspect-ratio: 800 / 760;
+  mask-image: linear-gradient(65deg, transparent 45%, #0005 56%, black 73%);
+  transform-origin: 96% 4%;
+}
+
+.canopy-distant {
+  z-index: 1;
+  opacity: 0.38;
+  filter: blur(5px);
+  animation: foliage-sway-distant 19s ease-in-out infinite alternate;
+}
+
+.canopy-midground {
+  z-index: 2;
+  opacity: 0.42;
+  filter: blur(1.5px);
+  animation: foliage-sway-mid 15s ease-in-out infinite alternate;
+}
+
+.canopy-foreground {
+  z-index: 3;
+  opacity: 0.8;
+  animation: foliage-sway-front 13s ease-in-out infinite alternate;
+}
+
+/* Top-left delicate trailing vine */
+.canopy-vine-left {
+  --branch-edge: #71955c;
+  z-index: 2;
+  top: 0;
+  left: -1%;
+  width: min(12vw, 25svh, 204px);
+  aspect-ratio: 3 / 4;
+  opacity: 0.18;
+  transform-origin: 8% 0%;
+  animation: vine-sway 14s ease-in-out infinite alternate;
+}
+
+/* Bottom-left soft forest floor ferns */
+.canopy-bottom-left {
+  z-index: 2;
+  bottom: -6%;
+  left: -4%;
+  width: min(38vw, 480px);
+  aspect-ratio: 520 / 420;
+  opacity: 0.42;
+  transform-origin: 4% 96%;
+  filter: blur(2.2px);
+  animation: fern-floor-sway 17s ease-in-out infinite alternate;
+}
+
+.nature-particles {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+}
+
+/* Soft dark vignette keeps center hero typography and code panel crisp */
+.nature-vignette {
+  inset: 0;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 68% 66% at 44% 50%, rgba(2, 11, 8, 0.3) 0%, transparent 72%),
+    radial-gradient(ellipse 115% 110% at 50% 50%, transparent 56%, rgba(1, 7, 5, 0.54) 100%);
+}
+
+@keyframes foliage-sway-distant {
+  from {
+    transform: rotate(1.1deg) translate3d(4px, 0, 0);
+  }
+  to {
+    transform: rotate(-1.2deg) translate3d(-6px, 5px, 0);
+  }
+}
+
+@keyframes foliage-sway-mid {
+  from {
+    transform: rotate(-1.4deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(1.3deg) translate3d(-8px, 6px, 0);
+  }
+}
+
+@keyframes foliage-sway-front {
+  0% { transform: rotate(-1.5deg); }
+  32% { transform: rotate(.8deg) scaleY(.99); }
+  54% { transform: rotate(-.4deg); }
+  100% { transform: rotate(1.65deg) scaleY(1.015); }
+}
+
+@keyframes vine-sway {
+  from {
+    transform: rotate(-1.5deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(2.1deg) translate3d(6px, 4px, 0);
+  }
+}
+
+@keyframes fern-floor-sway {
+  from {
+    transform: rotate(-1.2deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate(1.5deg) translate3d(7px, -4px, 0);
+  }
+}
+
+@keyframes sunbeam-drift-a {
+  from {
+    opacity: 0.34;
+    transform: rotate(-29deg) translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0.52;
+    transform: rotate(-24deg) translate3d(-2%, 1%, 0);
+  }
+}
+
+@keyframes sunbeam-drift-b {
+  from {
+    opacity: 0.24;
+    transform: rotate(-23deg) translate3d(1%, 0, 0);
+  }
+  to {
+    opacity: 0.4;
+    transform: rotate(-19deg) translate3d(-1.5%, 1.5%, 0);
+  }
+}
+
+/* Mobile optimization: strip expensive continuous filter/drop-shadow passes while preserving lush graphics */
+@media (max-width: 767px) {
+  .canopy-layer {
+    width: min(84vw, 74svh);
+    top: -2%;
+    right: -13%;
+    mask-image: linear-gradient(90deg, transparent 51%, black 78%);
+  }
+  .canopy-distant {
+    display: none;
+  }
+  .canopy-midground {
+    opacity: 0.26;
+    filter: none;
+  }
+  .canopy-foreground {
+    opacity: 0.56;
+    filter: none;
+  }
+  .canopy-vine-left {
+    width: min(21vw, 112px);
+    opacity: 0.12;
+  }
+  .canopy-bottom-left {
+    width: 62vw;
+    opacity: 0.28;
+    filter: none;
+  }
+  .sunbeam-primary {
+    width: 88vw;
+    right: -24%;
+    opacity: 0.32;
+  }
+  .sunbeam-primary, .canopy-bottom-left { animation: none; }
+  .sunbeam-secondary {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nature-canopy-glow,
+  .sunbeam,
+  .dappled-bokeh,
+  .forest-mist,
+  .canopy-layer,
+  .canopy-vine-left,
+  .canopy-bottom-left {
+    animation: none;
+  }
+}

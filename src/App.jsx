@@ -1,66 +1,47 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, lazy, Suspense } from "react";
-import { HelmetProvider } from "react-helmet-async";
-import "./index.css";
-import Navbar from "./components/Navbar";
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import AnimatedBackground from "./components/Background";
-import { AnimatePresence } from "framer-motion";
-import Footer from "./components/Footer";
+import LoadingScreen from "./shared/ui/LoadingScreen"
+import { usePageView } from "./shared/usePageView"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { lazy, Suspense } from "react"
+import { HelmetProvider } from "react-helmet-async"
+import LandingPage from "./features/LandingPage"
+import PageHead from "./shared/seo/PageHead"
+import AnimatedBackground from "./shared/background/Background"
+import Footer from "./shared/layout/Footer"
+import { hasBackend } from "./shared/config"
 
-import Login from "./Pages/Login";
-import Dashboard from "./Pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
+const Login = lazy(() => import("./features/auth/Login"))
+const Dashboard = lazy(() => import("./features/dashboard/Dashboard"))
+const ProtectedRoute = lazy(() => import("./features/auth/ProtectedRoute"))
 
-const Portofolio = lazy(() => import("./Pages/Portofolio"));
-const ContactPage = lazy(() => import("./Pages/Contact"));
-const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
-const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
-const NotFoundPage = lazy(() => import("./Pages/404"));
-
-const LandingPage = ({ showWelcome, setShowWelcome }) => {
-  return (
-    <>
-      <AnimatePresence mode="wait">
-        {showWelcome && (
-          <Suspense fallback={null}>
-            <WelcomeScreen onLoadingComplete={() => setShowWelcome(false)} />
-          </Suspense>
-        )}
-      </AnimatePresence>
-
-      {!showWelcome && (
-        <>
-          <Navbar />
-      
-          <Home />
-          <About />
-          <Suspense fallback={<div className="h-20" />}>
-            <Portofolio />
-            <ContactPage />
-          </Suspense>
-          <Footer />
-        </>
-      )}
-    </>
-  );
-};
+const ProjectDetails = lazy(() => import("./features/portfolio/ProjectDetail"))
+const AboutDetail = lazy(() => import("./features/about/AboutDetail"))
+const CvPage = lazy(() => import("./features/cv/CvPage"))
+const NotFoundPage = lazy(() => import("./shared/ui/NotFound"))
 
 const ProjectPageLayout = () => (
   <>
-    <Suspense fallback={<div className="min-h-screen" />}>
+    <Suspense fallback={<LoadingScreen page="project" />}>
       <ProjectDetails />
     </Suspense>
     <Footer />
   </>
-);
+)
+
+const AboutPageLayout = () => {
+  usePageView("about")
+  return (
+    <>
+      <PageHead page="about" />
+      <Suspense fallback={<LoadingScreen page="about" />}>
+        <AboutDetail />
+      </Suspense>
+      <Footer />
+    </>
+  )
+}
 
 function App() {
-  const [showWelcome, setShowWelcome] = useState(true);
-
   return (
-    
     <HelmetProvider>
       <div className="fixed inset-0 z-0 pointer-events-none">
         <AnimatedBackground />
@@ -69,36 +50,53 @@ function App() {
         <BrowserRouter>
           <Routes>
             {/* PUBLIC */}
-            <Route
-              path="/"
-              element={
-                <LandingPage
-                  showWelcome={showWelcome}
-                  setShowWelcome={setShowWelcome}
-                />
-              }
-            />
+            <Route path="/" element={<LandingPage />} />
 
+            <Route path="/about" element={<AboutPageLayout />} />
+            <Route path="/cv" element={
+              <>
+                <PageHead page="cv" />
+                <Suspense fallback={<LoadingScreen page="about" />}>
+                  <CvPage />
+                </Suspense>
+              </>
+            } />
             <Route path="/project/:slug" element={<ProjectPageLayout />} />
 
             {/* AUTH */}
-            <Route path="/login" element={<Login />} />
+            {hasBackend && <Route
+              path="/login"
+              element={
+                <>
+                  <PageHead page="login" />
+                  <Suspense fallback={<LoadingScreen page="missing" />}>
+                    <Login />
+                  </Suspense>
+                </>
+              }
+            />}
 
             {/* ADMIN (PROTECTED) */}
-            <Route
+            {hasBackend && <Route
               path="/dashboard/*"
               element={
-                <ProtectedRoute>
-                  <Dashboard />
-                </ProtectedRoute>
+                <>
+                  <PageHead page="dashboard" />
+                  <Suspense fallback={<LoadingScreen page="dashboard" />}>
+                    <ProtectedRoute>
+                      <Dashboard />
+                    </ProtectedRoute>
+                  </Suspense>
+                </>
               }
-            />
+            />}
 
             {/* 404 */}
             <Route
               path="*"
               element={
-                <Suspense fallback={null}>
+                <Suspense fallback={<LoadingScreen page="missing" />}>
+                  <PageHead page="missing" />
                   <NotFoundPage />
                 </Suspense>
               }
@@ -107,7 +105,7 @@ function App() {
         </BrowserRouter>
       </div>
     </HelmetProvider>
-  );
+  )
 }
 
-export default App;
+export default App

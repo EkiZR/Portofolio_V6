@@ -1,0 +1,16 @@
+**/*.docx
+**/*.local
+.private.local/
+.cache/
+.qr-tools/
+dist/
+dist.local/
+archive/
+showcase/
+orbit.local/
+supabase/.temp/
+.env
+.env.*
+AGENTS.md
+claude.md
+release.local/

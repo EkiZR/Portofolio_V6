@@ -1,0 +1,319 @@
+.insights section {
+  background: linear-gradient(120deg, #0a2921ed, #041611ee);
+  border: 1px solid #73fbc131;
+  border-radius: 20px;
+  padding: clamp(16px, 2.4vw, 34px);
+  min-width: 0;
+}
+.insights h2 {
+  font:
+    700 1.4rem Syne,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.totals,
+.report-halves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.totals div {
+  font-size: clamp(0.72rem, 1.25vw, 0.92rem);
+  color: #b4d5ca;
+}
+.totals strong {
+  display: block;
+  font:
+    700 clamp(1.6rem, 4vw, 3.3rem) Syne,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: white;
+  margin-top: 6px;
+}
+.totals div:first-child strong,
+.report-halves svg {
+  color: #69f0bf;
+}
+.report-halves {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.report-halves a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #a6ffe11a;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+.report-halves a:hover {
+  color: #8cffe3;
+}
+.report-halves a:last-child {
+  border: none;
+}
+.report-halves svg {
+  flex-shrink: 0;
+}
+.insights time,
+.insights b {
+  font:
+    500 0.74rem "JetBrains Mono",
+    monospace;
+  color: #aad5c8;
+  margin-left: auto;
+}
+.report-halves time {
+  min-width: 5.5rem;
+  text-align: right;
+}
+.no-views {
+  margin: 20px 0;
+  padding: 26px 14px;
+  border: 1px dashed #66e8b23d;
+  background: #02151061;
+  border-radius: 12px;
+  text-align: center;
+  color: #afd5c8;
+  font-size: 0.88rem;
+}
+.view-chart {
+  display: flex;
+  gap: clamp(3px, 0.6vw, 10px);
+  height: 155px;
+  margin: 36px 0 48px;
+  background: repeating-linear-gradient(0deg, #85f8cd1c 0 1px, transparent 1px 25%);
+}
+.view-chart div {
+  position: relative;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  flex: 1;
+}
+.view-chart i {
+  width: min(100%, 70px);
+  background: linear-gradient(#6fffd0, #10b98166);
+  border-radius: 6px 6px 0 0;
+}
+.view-chart time,
+.view-chart span {
+  position: absolute;
+  white-space: nowrap;
+  top: 105%;
+}
+.view-chart span {
+  display: none;
+  top: -30px;
+  background: #cafbea;
+  color: #02261a;
+  padding: 4px 8px;
+  font-size: 0.74rem;
+  border-radius: 6px;
+  z-index: 1;
+}
+.view-chart div:is(:focus, :hover) span {
+  display: block;
+}
+.view-chart div:is(:focus, :hover) i {
+  background: #58ecd8;
+}
+.view-chart div:first-child time,
+.view-chart div:first-child span,
+.view-chart:has(div:nth-child(10)) div:nth-child(-n + 5) span {
+  left: 0;
+}
+.view-chart div:last-child time,
+.view-chart div:last-child span,
+.view-chart:has(div:nth-child(10)) div:nth-last-child(-n + 5) span {
+  right: 0;
+  left: auto;
+}
+@media (max-width: 800px) {
+  .report-halves {
+    grid-template-columns: 100%;
+  }
+  .totals {
+    gap: 6px;
+  }
+  .totals div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+.insights-filters,
+.custom-period,
+.view-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.insights-filters button[aria-pressed="true"] {
+  background: #154c3c;
+  color: #9fffe3;
+}
+.custom-period {
+  padding: 16px;
+  gap: 14px;
+  justify-content: flex-end;
+  align-items: flex-end;
+  background: #051e18;
+  border: 1px solid #94ffda26;
+  border-radius: 15px;
+}
+.custom-period label {
+  font-size: 0.8rem;
+  color: #bce6d9;
+  min-width: 0;
+}
+.custom-period input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  color-scheme: dark;
+  border-radius: 9px;
+  background: #02130f;
+  border: 1px solid #66e7bd60;
+}
+.custom-period button:disabled {
+  cursor: not-allowed;
+}
+.custom-period p {
+  font-size: 0.8rem;
+  text-align: right;
+}
+.period-caption {
+  font:
+    500 0.74rem "JetBrains Mono",
+    monospace;
+  color: #85d9be;
+  margin-bottom: 20px;
+}
+.view-note {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  color: #b4d2c8;
+  font-size: 0.81rem;
+  line-height: 1.65;
+  padding-top: 16px;
+  border-top: 1px solid #8afbd324;
+}
+.view-note svg {
+  flex: none;
+  margin: 3px 4px 0 0;
+  color: #73edc3;
+}
+@media (max-width: 540px) {
+  .insights-filters {
+    gap: 5px;
+    width: 100%;
+  }
+  .insights-filters button.studio-btn {
+    font-size: 0.74rem;
+    gap: 4px;
+    padding: 10px 6px;
+    flex: 1;
+    white-space: nowrap;
+  }
+  .insights-filters button[aria-expanded] svg {
+    display: none;
+  }
+  .custom-period label {
+    flex: 1 1 125px;
+  }
+  .custom-period button {
+    width: 100%;
+  }
+  .view-chart {
+    gap: 3px;
+  }
+  .view-chart span {
+    font-size: 0.67rem;
+  }
+}
+
+.report-skeleton {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.report-skeleton section {
+  position: relative;
+  overflow: hidden;
+}
+.report-skeleton :is(i, b, .ghost-line, .ghost-period) {
+  display: block;
+  background: #83ffce12;
+  border-radius: 6px;
+}
+.report-skeleton .ghost-period {
+  height: 14px;
+  width: min(230px, 75%);
+  margin-bottom: 20px;
+}
+.report-skeleton .totals i {
+  height: clamp(30px, 4.2vw, 57px);
+  width: min(76%, 115px);
+  margin-top: 10px;
+}
+.ghost-graph {
+  margin: 36px 0 48px;
+  height: 155px;
+  display: flex;
+  gap: 1.5%;
+  align-items: end;
+  background: repeating-linear-gradient(0deg, #85f8cd14 0 1px, transparent 1px 25%);
+}
+.ghost-graph i {
+  flex: 1;
+  background: linear-gradient(#63ebbc30, #208d7314);
+  border-radius: 6px 6px 0 0;
+}
+.ghost-line {
+  margin-top: 11px;
+  height: 12px;
+  width: 92%;
+}
+.ghost-line:last-child {
+  width: 62%;
+}
+.ghost-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid #8dffd411;
+}
+.ghost-item i:first-child {
+  width: 28px;
+  height: 28px;
+}
+.ghost-item b {
+  height: 12px;
+  width: 53%;
+  margin: 0;
+}
+.ghost-item i:last-child {
+  width: 18%;
+  height: 12px;
+  margin-left: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-skeleton section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 25%, #9affdf0d 50%, transparent 75%);
+    transform: translateX(-100%);
+    animation: report-sheen 1.85s ease-in-out infinite;
+  }
+  @keyframes report-sheen {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}

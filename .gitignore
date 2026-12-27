@@ -26,3 +26,21 @@ dist/
 *.sln
 *.sw?
 *.env
+.env.*
+!.env.example
+
+# Personal material, development-only tools and previous versions
+*.docx
+*.local/
+.qr-tools/
+archive/
+showcase/
+supabase/.temp/
+.vercel/
+AGENTS.md
+claude.md
+*.pem
+*.key
+*.p12
+*.pfx
+.cache/

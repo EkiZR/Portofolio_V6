@@ -1,0 +1,55 @@
+.pdf-reader {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: linear-gradient(135deg, #09261efa, #061c17fa 65%, #05252aee);
+  border: 1px solid #46e8b540;
+  border-radius: 20px;
+  box-shadow: 0 24px 62px #0005, inset 0 1px #e4fff710;
+  overflow: hidden;
+}
+.pdf-tools, .pdf-tools > div, .pdf-tools button { display: flex; align-items: center; }
+.pdf-tools {
+  flex-shrink: 0;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-bottom: 1px solid #59dfb52b;
+  color: #caffeb;
+}
+.pdf-tools button {
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  border-radius: 9px;
+}
+.pdf-tools button:disabled { opacity: .4; cursor: default; }
+.pdf-tools button:enabled:hover { background: #6ee7b71a; }
+.pdf-tools span {
+  min-width: 55px;
+  text-align: center;
+  font: 500 .8rem "JetBrains Mono", monospace;
+}
+.pdf-scroll {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  background: radial-gradient(#80ffd417 1px,transparent 1px) 0 0 / 15px 15px;
+}
+.pdf-scroll :is([role="alert"], [role="status"]) { padding: 24px; text-align: center; color: #bbebdb; }
+.pdf-scroll .react-pdf__Document { width: max-content; min-width: 100%; }
+.pdf-sheet { margin-inline: auto; background: white; box-shadow: 0 9px 18px #0005; }
+.pdf-sheet + .pdf-sheet { margin-top: 16px; }
+.pdf-sheet .react-pdf__Page { isolation: isolate; }
+.pdf-sheet .textLayer span { scroll-behavior: auto; }
+.pdf-reader :focus-visible { outline: 2px solid #6ee7b7; outline-offset: -2px; }
+@media (max-width: 600px) {
+  .pdf-tools { padding: 4px; }
+  .pdf-tools button { width: 33px; }
+  .pdf-tools span { min-width: 45px; font-size: .73rem; }
+  .pdf-scroll { padding: 6px; }
+  .pdf-reader { border-radius: 13px; }
+}

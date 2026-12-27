@@ -1,0 +1,73 @@
+/* Entrances replay on re-entry, even without native scroll timelines. */
+.folio-header .folio-title span { display: inline-block; }
+.folio-header .folio-title span:not(:last-child) { color: inherit; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .folio-header[data-entered="true"] .folio-title span {
+    animation: title-rise .74s cubic-bezier(.19,.75,.25,1) calc(var(--letter) * 38ms) backwards;
+  }
+  #About [data-reveal="left"][data-entered="true"] {
+    animation: portrait-turn 1s cubic-bezier(.16,.74,.28,1) backwards;
+  }
+  .about-stat[data-entered="true"] .stat-art {
+    animation: trace-in 1s .15s ease-out backwards;
+  }
+  .profile-stage::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 28%, #b1ffe723 44%, #e1fff964 49%, #58eec728 52%, transparent 68%);
+    transform: translateX(-110%);
+  }
+  [data-entered="true"] .profile-stage::after { animation: glass-pass 1.25s .15s ease-in-out backwards; }
+  #About header[data-entered="true"] #about-name > span {
+    animation: name-slide .85s .12s cubic-bezier(.16,.8,.25,1) backwards;
+  }
+}
+@keyframes title-rise { from { opacity: 0; transform: translateY(.65em); } }
+@keyframes name-slide { from { opacity: 0; transform: translateX(.65em); } }
+@keyframes trace-in { from { transform: translate(24%,24%) rotate(25deg); opacity: 0; } }
+@keyframes portrait-turn {
+  from { opacity: .05; transform: perspective(1200px) translateX(-12%) rotateY(28deg) scale(.86); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes glass-pass { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+/* The browser samples these timelines directly, in both scroll directions. */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 35%) {
+  @media (prefers-reduced-motion: no-preference) {
+    #Home { view-timeline-name: --home; }
+    #Home .hero-copy {
+      animation: hero-drift ease-in both;
+      animation-timeline: --home;
+      animation-range: exit 0% exit 96%;
+    }
+    #Home .hero-right > div {
+      animation: terminal-drift ease-in-out both;
+      animation-timeline: --home;
+      animation-range: exit 0% exit 100%;
+    }
+    #About [data-reveal="left"][data-entered] {
+      view-timeline-name: --panel;
+      animation: portrait-turn cubic-bezier(.33,.24,.32,1) both;
+      animation-timeline: --panel;
+      animation-range: cover 0% cover 39%;
+      transform-origin: center;
+    }
+    #About [data-entered] .profile-stage::after {
+      animation: glass-pass ease-in-out both;
+      animation-timeline: --panel;
+      animation-range: cover 9% cover 49%;
+    }
+    #About [data-reveal="left"][data-entered]:focus-within {
+      animation: none;
+      opacity: 1;
+    }
+    @media (max-width: 1023px) {
+      #Home .hero-right > div { animation-range: exit 34% exit 100%; }
+    }
+  }
+}
+@keyframes hero-drift { to { transform: translateY(13%); opacity: .24; } }
+@keyframes terminal-drift { to { transform: translateY(24%) scale(.88); opacity: .34; } }
