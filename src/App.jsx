@@ -43,9 +43,7 @@ const AboutPageLayout = () => {
 function App() {
   return (
     <HelmetProvider>
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <AnimatedBackground />
-      </div>
+      <AnimatedBackground />
       <div className="relative z-10">
         <BrowserRouter>
           <Routes>

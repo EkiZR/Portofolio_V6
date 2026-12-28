@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect } from "react"
 import { Link } from "react-router-dom"
 import { ArrowDown, ArrowLeft, ArrowUp, ArrowUpRight, BriefcaseBusiness, Code2, FileText, Github, GraduationCap, Linkedin, Send, UserRound } from "lucide-react"
 import ProfileStory from "./ProfileStory"
-import usePointerMotion from "./usePointerMotion"
+import usePointerMotion from "../../shared/usePointerMotion"
 import useSmoothWheel from "../../shared/useSmoothWheel"
 import "./AboutDetail.css"
 

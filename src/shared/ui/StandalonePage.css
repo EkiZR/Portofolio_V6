@@ -1,0 +1,81 @@
+.standalone {
+  --page-mint: #73efc6;
+  --page-stroke: #6ee7b741;
+  --page-type: 500 .8rem/1.5 "JetBrains Mono", monospace;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: min(90%, 1280px);
+  margin-inline: auto;
+  padding-block: max(1.2rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-bottom));
+  color: #f1fcf8;
+}
+.standalone nav, .standalone nav a, .standalone-action {
+  display: flex;
+  align-items: center;
+}
+.standalone nav { justify-content: space-between; }
+.standalone nav a { min-height: 44px; }
+.standalone-logo {
+  font: 700 1rem "JetBrains Mono", monospace;
+  letter-spacing: .12em;
+}
+.standalone-logo span { font: inherit; white-space: pre; color: var(--page-mint); }
+.standalone-link { gap: .5rem; font: var(--page-type); color: #c0dcd2; }
+.standalone-link svg { color: var(--page-mint); }
+.standalone main {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-block: 1.75rem clamp(2rem, 8svh, 6rem);
+}
+.standalone h1 {
+  font: 700 clamp(1.85rem, 5vw, 2.45rem)/1.15 Syne, sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.standalone p { font-size: .91rem; line-height: 1.7; color: #adc8be; }
+.standalone-action {
+  justify-content: center;
+  gap: .7rem;
+  min-height: 48px;
+  padding: .75rem 1.25rem;
+  border-radius: .75rem;
+  font: var(--page-type);
+  background: #07241bc9;
+  border: 1px solid var(--page-stroke);
+}
+.standalone-primary {
+  font-weight: 700;
+  color: #021610;
+  background: linear-gradient(110deg, #22ce94, #6ee7b7);
+  box-shadow: 0 10px 32px #10b98120;
+}
+.standalone :is(button,a):focus-visible {
+  outline: 2px solid var(--page-mint);
+  outline-offset: 4px;
+}
+.standalone-action:disabled { cursor: wait; opacity: .75; }
+@media (hover: hover) {
+  .standalone-action:not(:disabled):hover { border-color: #6ee7b7a6; }
+  .standalone-primary:not(:disabled):hover { box-shadow: 0 8px 30px #10b98144; }
+  .standalone-link:hover { color: white; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .standalone main > * { animation: standalone-open .55s cubic-bezier(.16,.75,.25,1) backwards; }
+  .standalone :is(button, a, nav svg, .standalone-action svg) {
+    transition: transform .25s ease, color .25s, border-color .25s, box-shadow .25s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .standalone-action:not(:disabled):hover { transform: translateY(-2px); }
+    .standalone-link:hover svg { transform: translate(2px,-2px); }
+    .standalone-primary:hover svg { transform: translateX(3px); }
+  }
+}
+@media (max-width: 480px) {
+  .standalone { padding-top: max(.6rem, env(safe-area-inset-top)); }
+  .standalone-link { font-size: .73rem; }
+  .standalone-action { padding-inline: .95rem; }
+}
+@keyframes standalone-open { from { opacity: 0; transform: translateY(14px); } }

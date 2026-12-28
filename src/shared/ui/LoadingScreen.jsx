@@ -84,11 +84,19 @@ export default function LoadingScreen({ page = "portfolio" }) {
       <div className="sk-main" aria-hidden="true">
         <div className="sk-header sk-shine">
           <i />
-          <i />
+          {page !== "project" && <i />}
           <i />
         </div>
         {page === "project" ? (
-          <div className="sk-picture sk-shine" />
+          <>
+            <div className="sk-project-hero">
+              <div className="sk-copy sk-shine">
+                {repeat(8, (i) => <i key={i} />)}
+              </div>
+              <div className="sk-picture sk-shine" />
+            </div>
+            <i className="sk-tools sk-shine" />
+          </>
         ) : page === "about" ? (
           <div className="sk-profile sk-shine">
             <div className="sk-picture" />

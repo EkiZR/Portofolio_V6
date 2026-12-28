@@ -29,7 +29,7 @@ export default function TypingRole({ ready }) {
     <div
       ref={ref}
       data-playing={playing}
-      className="hero-fade-3 inline-flex max-w-full items-center gap-3 rounded-full border border-[rgba(52,211,153,0.22)] bg-[rgba(6,24,17,0.62)] px-3 py-2 shadow-[inset_0_1px_0_rgba(243,247,244,0.07),0_0_24px_rgba(16,185,129,0.05)]"
+      className="hero-role hero-fade-3 inline-flex max-w-full items-center gap-3 rounded-full border border-[rgba(52,211,153,0.22)] bg-[rgba(6,24,17,0.62)] px-3 py-2 shadow-[inset_0_1px_0_rgba(243,247,244,0.07),0_0_24px_rgba(16,185,129,0.05)]"
     >
       <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[rgba(110,231,183,0.26)] bg-[rgba(16,185,129,0.12)] text-[#6ee7b7]">
         <Cpu className="w-4 h-4" aria-hidden="true" />

@@ -5,6 +5,29 @@ import { presentProject } from "../src/features/portfolio/projects.js"
 import { jsonLd, metadata } from "../src/shared/seo/site.js"
 import { readPublished } from "../src/shared/publicCatalog.js"
 import { validateCv, formatSize } from "../src/features/cv/cv.js"
+import { avatarExtension, publicAvatar } from "../src/shared/images.js"
+
+test("Guestbook avatars use approved image types and the configured Storage bucket", () => {
+  const base = "https://demo.supabase.co"
+  const folder = base + "/storage/v1/object/public/profile-images/profile-images/"
+  assert.equal(avatarExtension("image/jpeg"), "jpg")
+  assert.equal(avatarExtension("image/svg+xml"), undefined)
+  assert.equal(avatarExtension("text/html"), undefined)
+  for (const file of ["1700000000_guest.JPEG", "00000000-0000-4000-8000-000000000001.webp"]) {
+    assert.equal(publicAvatar(folder + file, base), folder + file)
+  }
+  for (const src of [
+    folder + "note.svg",
+    folder + "note.html?image=.jpg",
+    folder + "note.jpg.svg",
+    folder.replace("demo.", "other.") + "note.jpg",
+    base + "/storage/v1/object/public/project-images/note.jpg",
+    "data:image/png;base64,AA==",
+    "invalid",
+  ]) {
+    assert.equal(publicAvatar(src, base), null)
+  }
+})
 
 test("Public project copy preserves database text and project URLs", () => {
   const row = { Title: "Oprec 24", Description: "A digital archive.", Features: ["Photo gallery", "New feature"] }

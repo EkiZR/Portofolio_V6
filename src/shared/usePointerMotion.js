@@ -3,10 +3,14 @@ import { useEffect, useRef } from "react"
 // Local coordinates keep the moving layers independent of their steady hit area.
 export default function usePointerMotion() {
   const frame = useRef(0)
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  const enabled = useRef(null)
+  useEffect(() => {
+    enabled.current = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)")
+    return () => cancelAnimationFrame(frame.current)
+  }, [])
 
   function move({ pointerType, currentTarget, clientX, clientY }) {
-    if (pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (pointerType === "touch" || !enabled.current?.matches) return
     cancelAnimationFrame(frame.current)
     frame.current = requestAnimationFrame(() => {
       const { left, top, width, height } = currentTarget.getBoundingClientRect()

@@ -1,13 +1,17 @@
 import useReveal from "../../shared/useReveal"
+import usePointerMotion from "../../shared/usePointerMotion"
+import { name } from "../../shared/seo/site"
 import PropTypes from "prop-types"
 import { Link } from "react-router-dom"
-import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react"
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Github, Layers3, Lock } from "lucide-react"
 import StackTags from "./StackTags"
+import ProjectFeatures from "./ProjectFeatures"
 import ProjectImage from "./ProjectImage"
 import "./Portfolio.css"
 import "./ProjectArticle.css"
 function ProjectLinks({ project }) {
   const { Link: url, Github: source, privateCode } = project
+  if (!url && !source && !privateCode) return null
   return (
     <div className="folio-links">
       {url && (
@@ -16,7 +20,7 @@ function ProjectLinks({ project }) {
         </a>
       )}
       {source && (
-        <a href={source} target="_blank" rel="noreferrer">
+        <a href={source} className={url ? undefined : "folio-primary"} target="_blank" rel="noreferrer">
           <Github size={17} /> Source code
         </a>
       )}
@@ -32,72 +36,63 @@ function ProjectLinks({ project }) {
 ProjectLinks.propTypes = { project: PropTypes.object.isRequired }
 
 export default function ProjectArticle({ projects, index, iconFor, covers }) {
-  const notes = useReveal()
-  const features = useReveal()
+  const pointer = usePointerMotion()
+  const stack = useReveal()
   const nextLink = useReveal()
   const project = projects[index]
   const next = projects[(index + 1) % projects.length]
-  const back = (
-    <Link className="folio-back" to="/#Portofolio">
-      <ArrowLeft size={17} /> All projects
-    </Link>
-  )
   return (
     <main className="folio folio-detail">
-      <nav>
-        {back}
-        <Link className="folio-back" to="/#Contact">
-          Contact me <ArrowUpRight size={16} />
+      <nav aria-label="Portfolio navigation">
+        <Link className="folio-back" to="/#Portofolio">
+          <ArrowLeft size={17} /> All projects
+        </Link>
+        <Link className="project-author" to="/about">
+          <img src="/eki-96.png" width="34" height="34" alt="" /> {name}
+        </Link>
+        <Link className="folio-back project-cv" to="/cv" target="_blank" rel="noreferrer">
+          <FileText size={16} aria-hidden="true" /> View CV
+        </Link>
+        <Link className="folio-back project-contact" to="/#Contact" aria-label="Contact me">
+          <span>Contact<span className="contact-suffix"> me</span></span>
+          <ArrowUpRight size={16} aria-hidden="true" />
         </Link>
       </nav>
       <article key={project.slug}>
-        <header>
-          <div>
-            <span className="folio-label">
-              Project {String(index + 1).padStart(2, "0")} / {projects.length}
-            </span>
-            <h1>{project.Title}</h1>
+        <div className="project-hero">
+          <header>
+            <div className="folio-label">
+              Project {String(index + 1).padStart(2, "0")}
+              <span>/ {String(projects.length).padStart(2, "0")}</span>
+            </div>
+            <h1 className={project.Title.length > 25 ? "long-title" : undefined}>{project.Title}</h1>
+            {project.Description && <p>{project.Description}</p>}
+            <ProjectLinks project={project} />
+          </header>
+          <div className="preview-stage" {...pointer}>
+            <div className="detail-shot">
+              <ProjectImage src={project.Img} title={project.Title} covers={covers} zoom />
+            </div>
           </div>
-          <ProjectLinks project={project} />
-        </header>
-        <div className="detail-shot">
-          <ProjectImage src={project.Img} title={project.Title} covers={covers} zoom />
         </div>
-        <div className="folio-notes">
-          <div {...notes}>
-            {project.Description && (
-              <section>
-                <h2>Project overview</h2>
-                <p>{project.Description}</p>
-              </section>
-            )}
-            {project.TechStack.length > 0 && (
-              <section>
-                <h2>Tech stack</h2>
-                <StackTags iconFor={iconFor} items={project.TechStack} />
-              </section>
-            )}
-          </div>
-          {project.Features.length > 0 && (
-            <section {...features} className="feature-panel">
-              <h2>Key features</h2>
-              <ol>
-                {project.Features.map((feature, i) => (
-                  <li key={i}>
-                    <span>{String(i + 1).padStart(2, "0")}</span>
-                    {feature}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-        </div>
+        {project.TechStack.length > 0 && (
+          <section {...stack} className="project-stack">
+            <h2><Layers3 size={19} aria-hidden="true" /> Tech stack</h2>
+            <StackTags iconFor={iconFor} items={project.TechStack} />
+          </section>
+        )}
+        <ProjectFeatures items={project.Features} />
       </article>
       {projects.length > 1 && (
         <Link to={`/project/${next.slug}`} {...nextLink} className="folio-next">
-          <span className="folio-label">Next project</span>
-          <strong>{next.Title}</strong>
-          <ArrowUpRight />
+          <div className="next-cover" aria-hidden="true">
+            <ProjectImage src={next.Img} title={next.Title} covers={covers} sizes="180px" />
+          </div>
+          <div>
+            <span className="folio-label">Next project</span>
+            <strong>{next.Title}</strong>
+          </div>
+          <ArrowRight aria-hidden="true" />
         </Link>
       )}
     </main>

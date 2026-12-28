@@ -10,7 +10,7 @@ const variants =
   typeof document === "undefined" ? {} : JSON.parse(document.getElementById("cover-sizes")?.textContent || "{}")
 const delays = [800, 2400]
 
-function Cover({ src, title: Title, zoom = false, covers = variants }) {
+function Cover({ src, title: Title, zoom = false, covers = variants, sizes }) {
   const dialog = useRef(null)
   const [enlarged, setEnlarged] = useState(false)
   const [ready, setReady] = useState(false)
@@ -35,10 +35,13 @@ function Cover({ src, title: Title, zoom = false, covers = variants }) {
     return <span className="sk-img block aspect-video" aria-label="Retrying image" role="status" />
   if (!Img || failed) return <span className="folio-placeholder">{Title.slice(0, 2)}</span>
   const srcSet = attempt === 0 && Object.hasOwn(covers, Img) ? covers[Img] : undefined
+  const defaultSizes = zoom
+    ? "(max-width:960px) 90vw, min(49vw, 690px)"
+    : "(max-width:800px) 90vw, (max-width:1674px) 43vw, 700px"
   const shot = (
     <img
       srcSet={srcSet}
-      sizes={srcSet ? zoom ? "min(90vw, 1240px)" : "(max-width:800px) 90vw, (max-width:1674px) 43vw, 700px" : undefined}
+      sizes={srcSet ? sizes || defaultSizes : undefined}
       className={ready ? undefined : "sk-img"}
       onLoad={() => setReady(true)}
       key={attempt}
@@ -55,8 +58,12 @@ function Cover({ src, title: Title, zoom = false, covers = variants }) {
   return (
     <>
       <button className="folio-zoom" aria-label="Enlarge preview" onClick={() => { setEnlarged(true); dialog.current.showModal() }}>
+        <span className="preview-toolbar" aria-hidden="true">
+          <span className="preview-lights" />
+          Project preview
+          <Maximize2 size={16} />
+        </span>
         {shot}
-        <Maximize2 size={38} />
       </button>
       <dialog className="folio-lightbox" ref={dialog} aria-label={Title} onClick={() => dialog.current.close()}>
         <button aria-label="Close preview">
@@ -78,4 +85,5 @@ Cover.propTypes = ProjectImage.propTypes = {
   title: PropTypes.string.isRequired,
   zoom: PropTypes.bool,
   covers: PropTypes.object,
+  sizes: PropTypes.string,
 }

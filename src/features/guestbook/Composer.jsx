@@ -1,6 +1,6 @@
 import "./Composer.css"
 import NoteAvatar from "./NoteAvatar"
-import { MAX_IMAGE_BYTES } from "../../shared/images"
+import { avatarAccept, avatarExtension, MAX_IMAGE_BYTES } from "../../shared/images"
 import PropTypes from "prop-types"
 import { useEffect, useRef, useState } from "react"
 import { Camera, Send, X } from "lucide-react"
@@ -8,7 +8,7 @@ import { supabase } from "../../shared/supabase"
 async function uploadPhoto(file) {
   if (!file) return null
   const bucket = supabase.storage.from("profile-images")
-  const path = `profile-images/${crypto.randomUUID()}.${file.name.split(".").pop()}`
+  const path = `profile-images/${crypto.randomUUID()}.${avatarExtension(file.type)}`
   const { error } = await bucket.upload(path, file)
   if (error) throw error
   return bucket.getPublicUrl(path).data.publicUrl
@@ -35,8 +35,8 @@ export default function Composer({ onPosted }) {
     const file = event.target.files[0]
     event.target.value = ""
     if (!file) return
-    if (!file.type.startsWith("image/") || file.size > MAX_IMAGE_BYTES) {
-      setError("Choose an image up to 5 MB.")
+    if (!avatarExtension(file.type) || file.size > MAX_IMAGE_BYTES) {
+      setError("Choose a JPG, PNG, WebP, GIF or AVIF image up to 5 MiB.")
       return
     }
     setError("")
@@ -90,7 +90,7 @@ export default function Composer({ onPosted }) {
     <form onSubmit={submit} className="guest-compose" aria-label="Sign the guestbook">
       <fieldset disabled={posting}>
         <div className="guest-writer">
-          <input ref={picker} type="file" accept="image/*" hidden onChange={choosePhoto} />
+          <input ref={picker} type="file" accept={avatarAccept} hidden onChange={choosePhoto} />
           <button
             type="button"
             className="guest-photo"

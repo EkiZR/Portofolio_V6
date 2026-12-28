@@ -1,4 +1,6 @@
 export const origin = "https://ekizr.com"
+// Match the origins in supabase/setup.sql. Use [origin] for a single domain.
+export const analyticsOrigins = [origin, "https://www.ekizr.com"]
 export const name = "Eki Zulfar Rachman"
 export const brand = "EkiZR"
 

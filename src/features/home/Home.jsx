@@ -78,7 +78,7 @@ function Home({ projects }) {
     >
       {/* ── CONTENT ── */}
       <div className="relative z-10 container mx-auto min-h-screen">
-        <div className="flex flex-col lg:flex-row items-center justify-center min-h-screen gap-16 lg:gap-0 pt-28 pb-16 lg:pt-28 lg:pb-16">
+        <div className="hero-layout flex flex-col lg:flex-row items-center justify-center min-h-screen gap-16 lg:gap-0 pt-28 pb-16 lg:pt-28 lg:pb-16">
           {/* ── LEFT COLUMN ── */}
           <div className="hero-copy relative w-full lg:w-[55%] order-1">
             {/* Zero-blur soft sunlit canopy glow behind hero copy */}
@@ -91,15 +91,15 @@ function Home({ projects }) {
               }}
             />
 
-            <div className="hero-content relative space-y-7">
+            <div className="hero-content relative md:space-y-7">
               <div className="hero-fade-2 inline-flex items-center gap-3 overflow-hidden rounded-full border border-[rgba(52,211,153,0.24)] bg-[rgba(6,24,17,0.62)] px-3.5 py-2 shadow-[inset_0_1px_0_rgba(243,247,244,0.08),0_0_24px_rgba(16,185,129,0.06)]">
                 <span className="relative flex h-2 w-2">
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10b981] shadow-[0_0_10px_rgba(16,185,129,0.9)]" />
                 </span>
                 <span className="h-px w-8 bg-gradient-to-r from-[#10b981]/75 to-[#e6c675]/45 reveal-line" />
-                <span className="text-[11px] font-mono-jb text-[#f3f7f4] tracking-[0.24em] uppercase">Eki</span>
-                <span className="text-[11px] font-mono-jb text-[#34d399]/40">/</span>
-                <span className="text-[11px] font-mono-jb text-[#6ee7b7]/90 tracking-[0.24em] uppercase">
+                <span className="text-[11px] font-mono-jb text-[#f3f7f4] tracking-[0.16em] md:tracking-[0.24em] uppercase">Eki<span className="md:hidden font-mono-jb"> Zulfar Rachman</span></span>
+                <span className="hidden md:inline text-[11px] font-mono-jb text-[#34d399]/40">/</span>
+                <span className="hidden md:inline text-[11px] font-mono-jb text-[#6ee7b7]/90 tracking-[0.24em] uppercase">
                   Web Developer
                 </span>
               </div>
@@ -135,6 +135,7 @@ function Home({ projects }) {
                     Modern
                   </span>{" "}
                   <span className="hero-word name-shimmer">Digital</span>{" "}
+                  <br className="md:hidden" />
                   <span className="hero-word name-shimmer">Interfaces.</span>
                 </h1>
               </div>
@@ -150,19 +151,19 @@ function Home({ projects }) {
                 <span className="text-[#6ee7b7] font-normal">web applications</span> that help teams manage their work and stay connected.
               </p>
 
-              <div className="hero-fade-5 flex flex-wrap gap-2">
+              <div className="hero-stack hero-fade-5 flex flex-wrap gap-2">
                 {TECH_STACK.map((t, i) => (
                   <TechPill key={t} tech={t} delay={i * 80} />
                 ))}
               </div>
 
-              <div className="hero-fade-6 flex flex-row gap-3 flex-wrap">
+              <div className="hero-actions hero-fade-6 flex flex-row gap-3 flex-wrap">
                 <CTAButton href="#Portofolio" text="View Projects" primary />
                 <CTAButton href="#Contact" text="Contact Me" />
               </div>
 
               {/* Social icons */}
-              <div className="hero-fade-6 pt-2">
+              <div className="hero-socials hero-fade-6 pt-2">
                 <div className="divider-line mb-4 w-48" />
                 <div className="flex gap-2">
                   {SOCIAL_LINKS.map((s) => (

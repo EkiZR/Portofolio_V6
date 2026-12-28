@@ -1,6 +1,6 @@
 import { memo, useRef } from "react"
 import { ArrowUpRight, Globe, GraduationCap, X } from "lucide-react"
-import usePointerMotion from "./usePointerMotion"
+import usePointerMotion from "../../shared/usePointerMotion"
 import "./OrbitPortrait.css"
 
 const Portrait = memo(function Portrait() {

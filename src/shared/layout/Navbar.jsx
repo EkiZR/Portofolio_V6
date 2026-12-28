@@ -33,8 +33,13 @@ const Navbar = () => {
 
   useEffect(() => {
     let previousSection
+    let previousScrolled = false
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      const nextScrolled = window.innerWidth >= 768 && window.scrollY > 20
+      if (previousScrolled !== nextScrolled) {
+        previousScrolled = nextScrolled
+        setScrolled(nextScrolled)
+      }
       const marker = window.innerHeight * 0.4
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       let current = "Home"
@@ -60,12 +65,12 @@ const Navbar = () => {
         })
     }
     window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", handleScroll)
+    window.addEventListener("resize", schedule)
     handleScroll()
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", handleScroll)
+      window.removeEventListener("resize", schedule)
     }
   }, [])
 
@@ -114,8 +119,8 @@ const Navbar = () => {
       ref={nav}
       aria-label="Main navigation"
       className={`site-nav fixed top-0 z-50 w-full px-[5%] transition-[padding,background-color,box-shadow] duration-500 sm:px-[5%] lg:px-[10%] ${
-        scrolled || isOpen
-          ? "bg-[#020c08]/78 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+        scrolled
+          ? "bg-[#020c08]/78 py-2 shadow-[0_14px_34px_rgba(0,0,0,0.28)] md:backdrop-blur-xl"
           : "bg-transparent py-3.5"
       }`}
     >

@@ -1,6 +1,7 @@
 -- EkiZR Portfolio | Full installation for a NEW Supabase project
--- Run this file once in the SQL Editor. It includes the historical migrations.
--- Replace both production origins in the traffic counter before running.
+-- Run this file once in the SQL Editor. This is a standalone baseline, not a migration.
+-- Before running, search for example.com and replace the sample origins with your own.
+-- Match analyticsOrigins in src/shared/seo/site.js. See README.md for a single-domain example.
 -- Create your first admin separately, following README.md.
 begin;
 
@@ -24,8 +25,8 @@ create table public.projects (
   "Img" text not null default '',
   "Link" text not null default '',
   "Github" text not null default '',
-  "TechStack" text[] not null default '{}',
-  "Features" text[] not null default '{}',
+  "TechStack" jsonb not null default '[]' check (jsonb_typeof("TechStack") = 'array'),
+  "Features" jsonb not null default '[]' check (jsonb_typeof("Features") = 'array'),
   created_at timestamptz not null default now()
 );
 create table public.certificates (
@@ -49,36 +50,45 @@ create policy "Manage certificates" on public.certificates for all to authentica
 
 -- Guestbook. The composer sends created_at, but the database sets the final timestamp.
 create table public.portfolio_comments (
-  id bigint generated always as identity primary key,
-  user_name text not null check (length(trim(user_name)) between 1 and 15),
-  profile_image text check (profile_image is null or
-    (length(profile_image) <= 1024 and profile_image ~ '^https://[^/]+/storage/v1/object/public/profile-images/profile-images/[a-f0-9-]{36}[.][a-zA-Z0-9]+$')),
-  content text not null check (length(trim(content)) between 1 and 200),
+  id uuid primary key default gen_random_uuid(),
+  user_name varchar(255) not null,
+  profile_image text,
+  content text not null,
   created_at timestamptz not null default now(),
   is_pinned boolean not null default false
 );
 create index guestbook_feed on public.portfolio_comments (is_pinned desc, created_at desc, id desc);
+alter table public.portfolio_comments enable row level security;
 create function public.stamp_guestbook_entry()
 returns trigger language plpgsql set search_path = '' as $$
 begin
-  new.created_at := now();
+  if tg_op = 'INSERT' then
+    new.created_at := now();
+  end if;
+  if char_length(new.user_name) not between 1 and 15 or new.user_name !~ '[^[:space:]]'
+     or char_length(new.content) not between 1 and 200 or new.content !~ '[^[:space:]]' then
+    raise exception 'Invalid guestbook name or message' using errcode = '23514';
+  end if;
+  if new.profile_image is not null and (length(new.profile_image) > 1024 or
+     new.profile_image !~* '^https://[a-z0-9.-]+/storage/v1/object/public/profile-images/profile-images/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-z0-9_-]{1,64}_[a-z0-9_-]{1,64})[.](jpe?g|png|webp|gif|avif)$') then
+    raise exception 'Invalid guestbook avatar' using errcode = '23514';
+  end if;
   return new;
 end;
 $$;
 revoke all on function public.stamp_guestbook_entry() from public, anon, authenticated;
-create trigger stamp_entry before insert on public.portfolio_comments
-  for each row execute function public.stamp_guestbook_entry();
+create trigger stamp_entry before insert or update of user_name, content, profile_image
+  on public.portfolio_comments for each row execute function public.stamp_guestbook_entry();
 
-alter table public.portfolio_comments enable row level security;
 revoke all on public.portfolio_comments from public, anon, authenticated;
 grant select on public.portfolio_comments to anon, authenticated;
 grant insert (user_name, profile_image, content, created_at, is_pinned)
   on public.portfolio_comments to anon, authenticated;
-grant update (is_pinned), delete on public.portfolio_comments to authenticated;
+grant update (user_name, profile_image, content, is_pinned), delete on public.portfolio_comments to authenticated;
 create policy "Read guestbook" on public.portfolio_comments for select to anon, authenticated using (true);
 create policy "Sign guestbook" on public.portfolio_comments for insert to anon, authenticated
-  with check (is_pinned = false);
-create policy "Pin guestbook entries" on public.portfolio_comments for update to authenticated
+  with check (is_pinned is false);
+create policy "Moderate guestbook" on public.portfolio_comments for update to authenticated
   using (exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin'))
   with check (exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin'));
 create policy "Delete guestbook entries" on public.portfolio_comments for delete to authenticated
@@ -102,10 +112,9 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
   ('certificate-images', 'certificate-images', true, 5242880, array['image/jpeg','image/png','image/webp']),
   ('profile-images', 'profile-images', true, 5242880, array['image/jpeg','image/png','image/webp','image/gif','image/avif']);
 
--- The guestbook uploader creates profile-images/<uuid>.<extension> inside the bucket.
+-- Support current UUID names and older timestamp_suffix avatar uploads.
 create policy "Add guestbook avatar" on storage.objects for insert to anon, authenticated
-  with check (bucket_id = 'profile-images'
-    and name ~* '^profile-images/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}[.](jpe?g|png|webp|gif|avif)$');
+  with check (bucket_id = 'profile-images' and name ~* '^profile-images/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|[a-z0-9_-]{1,64}_[a-z0-9_-]{1,64})[.](jpe?g|png|webp|gif|avif)$');
 create policy "Manage portfolio images" on storage.objects for all to authenticated
   using (bucket_id in ('project-images','certificate-images','profile-images')
     and exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin'))
@@ -146,10 +155,10 @@ create table public.tech_stacks (
 );
 create unique index tech_stacks_name on public.tech_stacks (lower(trim(language)));
 alter table public.tech_stacks enable row level security;
-revoke all on public.tech_stacks from anon, authenticated;
+revoke all on public.tech_stacks from public, anon, authenticated;
 grant select on public.tech_stacks to anon, authenticated;
 grant insert, update, delete on public.tech_stacks to authenticated;
-create policy "Public stack" on public.tech_stacks for select using (true);
+create policy "Public stack" on public.tech_stacks for select to anon, authenticated using (true);
 create policy "Manage stack" on public.tech_stacks for all to authenticated
   using (exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin'))
   with check (exists (select 1 from public.profiles where id = (select auth.uid()) and role = 'admin'));
@@ -168,7 +177,7 @@ insert into public.tech_stacks (language, icon) values
   ('CSS', '/css.svg'),
   ('HTML', '/html.svg');
 
--- Daily analytics. Change the two HTTPS origins below for your deployment.
+-- Daily analytics
 create schema portfolio_metrics;
 revoke all on schema portfolio_metrics from public;
 grant usage on schema portfolio_metrics to anon, authenticated;
@@ -200,8 +209,10 @@ create function portfolio_metrics.count_once(page_key text, view_token uuid)
 returns void language plpgsql security definer set search_path = '' as $$
 begin
   if view_token is null or page_key is null or length(page_key)>26 then return; end if;
+  -- REQUIRED FOR ANALYTICS: replace the examples with your own HTTPS origins.
+  -- Omit paths and trailing slashes. Remove the second entry if you only use one domain.
   if coalesce(current_setting('request.headers',true)::jsonb->>'origin','')
-    not in ('https://ekizr.com','https://www.ekizr.com') then return; end if;
+    not in ('https://example.com', 'https://www.example.com') then return; end if;
   if page_key not in ('home','about') then
     if page_key !~ '^project:[1-9][0-9]{0,17}$' then return; end if;
     if not exists (select 1 from public.projects where id = split_part(page_key,':',2)::bigint)

@@ -1,56 +1,64 @@
-import { Home, ArrowLeft } from "lucide-react"
+import { ArrowLeft, Home } from "lucide-react"
+import { Link, useNavigate } from "react-router-dom"
+import StandalonePage from "./StandalonePage"
+import "./NotFound.css"
+
+function Compass404() {
+  return (
+    <svg className="missing-art" viewBox="0 0 580 222" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="missing-ink" x1="0" y1="0" x2=".45" y2="1">
+          <stop stopColor="#edfff8" />
+          <stop offset=".55" stopColor="#75ebbe" />
+          <stop offset="1" stopColor="#23bca7" />
+        </linearGradient>
+        <path id="missing-four" fill="url(#missing-ink)" fillRule="evenodd"
+          d="M115 29H75L10 136V160H82V193H115V160H136V132H115ZM82 73V132H46Z" />
+      </defs>
+      <use href="#missing-four" x="28" />
+      <use href="#missing-four" x="405" />
+      <g transform="translate(290 111)">
+        <circle r="105" stroke="#6ee7b736" strokeDasharray="2 6" />
+        <circle r="92" fill="#04251fd4" stroke="#6ee7b78c" />
+        <circle r="82" stroke="#78efc9" strokeWidth="7" strokeDasharray="1.2 7.39" />
+        <circle r="58" stroke="#71eccc35" />
+        <path d="M0-70V70M-70 0H70" stroke="#72fbd541" strokeDasharray="3 4" />
+        <path d="M-5-93L0-101L5-93Z" fill="#f0cc83" />
+        <g className="compass-needle">
+          <path d="M0-67L19 0L0 67L-19 0Z" fill="#10584b" stroke="#6ee7b7" />
+          <path d="M0-67L19 0H-19Z" fill="#6ff3c9" />
+          <path d="M0-67L-19 0H0Z" fill="#edfff8" />
+          <path d="M0 67L19 0H0Z" fill="#0c8276" />
+          <circle r="9" fill="#08271f" stroke="#cdfff0" strokeWidth="2" />
+          <circle r="3" fill="#f0cc83" />
+        </g>
+      </g>
+    </svg>
+  )
+}
 
 export default function NotFoundPage() {
-  const handleGoBack = () => {
-    window.history.back()
-  }
-
-  const handleGoHome = () => {
-    window.location.href = "/"
+  const navigate = useNavigate()
+  function goBack() {
+    if (window.history.length > 1) navigate(-1)
+    else navigate("/#Portofolio", { replace: true })
   }
 
   return (
-    <div className="min-h-screen bg-transparent flex items-center justify-center px-4">
-      <div className="tech-panel relative overflow-hidden rounded-2xl px-6 py-10 text-center sm:px-12">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(16,185,129,0.14),transparent_32%),radial-gradient(circle_at_82%_18%,rgba(131,185,167,0.12),transparent_34%)]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#83b9a7]/70 to-transparent" />
-
-        <div className="relative mb-8">
-          <h1 className="font-syne text-8xl sm:text-9xl font-extrabold mb-4 tech-title-gradient">404</h1>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#10b981] to-[#83b9a7] mx-auto rounded-full" />
-        </div>
-
-        <div className="relative mb-8">
-          <h2 className="font-syne text-3xl font-semibold text-white mb-4">Page not found</h2>
-          <p className="text-lg text-[#A7B1A8] max-w-md mx-auto leading-relaxed">
-            The page you’re looking for may have moved or no longer exists.
-          </p>
-        </div>
-
-        <div className="relative mb-8">
-          <div className="w-28 h-28 mx-auto border border-[#10b981]/20 bg-[#081a14]/45 rounded-full flex items-center justify-center mb-6 shadow-[0_0_36px_rgba(16,185,129,0.1)]">
-            <span className="font-mono-jb text-5xl text-[#10b981]">?</span>
-          </div>
-        </div>
-
-        <div className="relative flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <button
-            onClick={handleGoBack}
-            className="flex items-center gap-2 px-6 py-3 border border-[#10b981]/20 bg-[#081a14]/45 text-[#D9D7CB] rounded-md hover:border-[#83b9a7]/45 hover:bg-[#83b9a7]/10 hover:text-white transition-all duration-200"
-          >
-            <ArrowLeft size={20} />
-            Go back
-          </button>
-
-          <button
-            onClick={handleGoHome}
-            className="flex items-center gap-2 px-6 py-3 bg-[#10b981] text-[#020c09] rounded-md hover:bg-[#0d9e72] transition-all duration-200 shadow-[0_18px_45px_rgba(16,185,129,0.18)]"
-          >
-            <Home size={20} />
-            Home
+    <StandalonePage projects>
+      <section className="missing-page">
+        <Compass404 />
+        <h1><span className="sr-only">404 — </span>Page not found</h1>
+        <p>This page may have moved or no longer exists.</p>
+        <div className="missing-actions">
+          <Link className="standalone-action standalone-primary" to="/#Home">
+            <Home size={17} aria-hidden="true" /> Home
+          </Link>
+          <button className="standalone-action" onClick={goBack}>
+            <ArrowLeft size={17} aria-hidden="true" /> Go back
           </button>
         </div>
-      </div>
-    </div>
+      </section>
+    </StandalonePage>
   )
 }

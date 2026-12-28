@@ -1,0 +1,45 @@
+.missing-page {
+  width: min(100%, 42rem);
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+.missing-page::before {
+  content: "";
+  position: absolute;
+  inset: -20% -5% 18%;
+  z-index: -1;
+  background-image: linear-gradient(#78f7ce1a 1px, transparent 1px),
+    linear-gradient(90deg, #78f7ce1a 1px, transparent 1px),
+    radial-gradient(ellipse closest-side, #10b98129, transparent);
+  background-size: 34px 34px, 34px 34px, auto;
+  mask-image: radial-gradient(ellipse closest-side, #000, transparent);
+}
+.missing-art {
+  display: block;
+  margin: 0 auto clamp(1.5rem, 4vh, 2.6rem);
+  width: min(100%, 34rem);
+}
+.compass-needle { transform: rotate(32deg); }
+.missing-page p { margin: .9rem auto 0; max-width: 92%; text-wrap: balance; }
+.missing-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 2rem;
+}
+.missing-actions > * { min-width: min(42%, 9rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .compass-needle {
+    animation: compass-seek 1.55s cubic-bezier(.24,.7,.38,1) .15s backwards;
+    transition: transform .6s cubic-bezier(.2,.85,.3,1.4);
+  }
+  .missing-page:has(.standalone-primary:hover) .compass-needle { transform: rotate(0deg); }
+}
+@keyframes compass-seek {
+  from { transform: rotate(-125deg); }
+  60% { transform: rotate(55deg); }
+  80% { transform: rotate(24deg); }
+  to { transform: rotate(32deg); }
+}

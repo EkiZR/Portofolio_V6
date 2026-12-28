@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { analyticsOrigins } from "./seo/site.js"
 
 const cooldown = 30 * 60 * 1000
 const memory = new Map()
@@ -44,7 +45,7 @@ export function usePageView(page) {
     if (
       !page ||
       !import.meta.env.PROD ||
-      !["ekizr.com", "www.ekizr.com"].includes(location.hostname) ||
+      !analyticsOrigins.includes(location.origin) ||
       navigator.webdriver
     )
       return

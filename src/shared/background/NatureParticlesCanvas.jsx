@@ -41,8 +41,8 @@ export default function NatureParticlesCanvas() {
     }
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      width = canvas.clientWidth
+      height = canvas.clientHeight
       isMobile = width < 768
       // The soft glow sprites do not need a full resolution backing store.
       const dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1) : Math.min(window.devicePixelRatio || 1, 1.25)
@@ -182,7 +182,8 @@ export default function NatureParticlesCanvas() {
       resizeTimer = setTimeout(applyResize, 120)
     }
     const applyResize = () => {
-      if (!window.innerWidth || !window.innerHeight) return
+      if (!canvas.clientWidth || !canvas.clientHeight) return
+      if (width === canvas.clientWidth && height === canvas.clientHeight) return
       const previousWidth = width
       const previousHeight = height
       resize()
@@ -194,7 +195,8 @@ export default function NatureParticlesCanvas() {
       restart()
     }
 
-    window.addEventListener("resize", handleResize)
+    const observer = new ResizeObserver(handleResize)
+    observer.observe(canvas)
     document.addEventListener("visibilitychange", restart)
     motion.addEventListener("change", restart)
     restart()
@@ -202,7 +204,7 @@ export default function NatureParticlesCanvas() {
     return () => {
       clearTimeout(resizeTimer)
       cancelAnimationFrame(animationId)
-      window.removeEventListener("resize", handleResize)
+      observer.disconnect()
       document.removeEventListener("visibilitychange", restart)
       motion.removeEventListener("change", restart)
     }

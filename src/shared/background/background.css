@@ -1,6 +1,11 @@
 .portfolio-nature {
-  position: absolute;
-  inset: 0;
+  /* Cover the largest viewport before the browser toolbar retracts mid-fling. */
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 0;
+  contain: paint;
   overflow: hidden;
   pointer-events: none;
   background:
